@@ -3855,6 +3855,14 @@ NAKED_BOOT_VERIFY_SEC = 240
 NAKED_TEARDOWN_WAIT_SEC = 90
 NAKED_LAUNCH_GRACE_SEC = 20
 
+# Settle delay after the previous sandbox is confirmed gone, before the next
+# launch. Teardown-complete (no process) is not the same as hypervisor
+# resources released: relaunching into the release window wedges the
+# LogonCommand with zero markers. The 11-01/11-08/11-22 matrices show the
+# signature: alternating harness-no-boot / start-health-timeout across
+# repos (different repos each run = environmental, not per-repo).
+NAKED_SETTLE_SEC = 60
+
 # Background naked-test lifecycles (kept to avoid GC of asyncio Tasks).
 _NAKED_TASKS: set = set()
 
@@ -4002,6 +4010,10 @@ async def _naked_dispatch_lifecycle(job_id: str, job_dir: str, config_xml: str) 
                 ),
             )
             return
+        # Settle: let the hypervisor release the old VM before the next
+        # launch. Verified-gone is not released (see NAKED_SETTLE_SEC).
+        logger.info(f"naked-test {job_id}: previous gone, settling {NAKED_SETTLE_SEC}s before launch...")
+        await asyncio.sleep(NAKED_SETTLE_SEC)
         for attempt in (1, 2):
             try:
                 await _naked_launch_once(config_xml)
