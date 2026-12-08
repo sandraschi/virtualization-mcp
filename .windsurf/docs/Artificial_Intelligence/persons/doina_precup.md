@@ -8,7 +8,7 @@ Doina Precup is a Romanian-Canadian computer scientist and professor at McGill U
 - [Joelle Pineau](/ai/persons/joelle_pineau.md) - Colleague at McGill and Mila
 - [Yoshua Bengio](/ai/persons/yoshua_bengio.md) - Colleague in Canadian AI research
 - [David Silver](/ai/persons/david_silver.md) - Colleague in reinforcement learning research
-- [Csaba SzepesvÃ¡ri](/ai/persons/csaba_szepesvari.md) - Collaborator on reinforcement learning theory
+- [Csaba Szepesvári](/ai/persons/csaba_szepesvari.md) - Collaborator on reinforcement learning theory
 
 ## Key Contributions
 - Foundational work on temporal abstraction in reinforcement learning
@@ -70,7 +70,3 @@ Born in Romania, Precup earned her BSc and MSc in Computer Science from the Tech
 - [DeepMind Research](https://deepmind.com/research/)
 - [Reinforcement Learning: An Introduction](http://incompleteideas.net/book/the-book-2nd.html) - Textbook by Sutton and Barto
 - [CIFAR](https://cifar.ca/) - Canadian Institute for Advanced Research
-
-
-
-
