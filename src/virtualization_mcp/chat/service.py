@@ -206,7 +206,7 @@ class ChatService:
                             url += "/chat/completions"
                         payload = _json.dumps(
                             {
-                                "model": preferred_model or "deepseek-v4-flash",
+                                "model": preferred_model or "deepseek-flash",
                                 "messages": messages,
                                 "max_tokens": 1024,
                             }

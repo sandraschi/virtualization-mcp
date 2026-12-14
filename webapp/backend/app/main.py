@@ -1685,7 +1685,7 @@ async def llm_providers():
     deepseek = {
         "available": has_key("DEEPSEEK_API_KEY"),
         "version": "DeepSeek API",
-        "models": [{"name": "deepseek-v4-flash", "size": ""}, {"name": "deepseek-v4-pro", "size": ""}],
+        "models": [{"name": "deepseek-flash", "size": ""}],
     }
     anthropic = {
         "available": has_key("ANTHROPIC_API_KEY"),
@@ -1733,7 +1733,7 @@ async def llm_models(endpoint: str = "", provider: str = ""):
         return {
             "available": True,
             "version": "DeepSeek API",
-            "models": [{"name": "deepseek-v4-flash", "size": ""}, {"name": "deepseek-v4-pro", "size": ""}],
+            "models": [{"name": "deepseek-flash", "size": ""}],
         }
     if provider == "anthropic":
         return {
@@ -4126,12 +4126,19 @@ async def fleet_naked_test(request: NakedTestRequest):
         try:
             _sess_probe = await asyncio.to_thread(
                 subprocess.run,
-                ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
-                 "$p = Get-NetTCPConnection -LocalPort 10701 -State Listen"
-                 " -ErrorAction SilentlyContinue | Select-Object -First 1;"
-                 " if ($p) { (Get-Process -Id $p.OwningProcess"
-                 " -ErrorAction SilentlyContinue).SessionId }"],
-                capture_output=True, text=True, timeout=30,
+                [
+                    "powershell.exe",
+                    "-NoProfile",
+                    "-NonInteractive",
+                    "-Command",
+                    "$p = Get-NetTCPConnection -LocalPort 10701 -State Listen"
+                    " -ErrorAction SilentlyContinue | Select-Object -First 1;"
+                    " if ($p) { (Get-Process -Id $p.OwningProcess"
+                    " -ErrorAction SilentlyContinue).SessionId }",
+                ],
+                capture_output=True,
+                text=True,
+                timeout=30,
             )
             if (_sess_probe.stdout or "").strip() == "0":
                 raise HTTPException(
@@ -4630,7 +4637,7 @@ async def chat_interaction(request: ChatRequest):
 
             deepseek_payload = _json.dumps(
                 {
-                    "model": preferred_model or "deepseek-v4-flash",
+                    "model": preferred_model or "deepseek-flash",
                     "messages": messages,
                     "max_tokens": 1024,
                     "stream": False,
@@ -4646,7 +4653,7 @@ async def chat_interaction(request: ChatRequest):
                 data = _json.loads(r.read())
                 reply = data.get("choices", [{}])[0].get("message", {}).get("content", "")
                 if reply:
-                    return {"reply": reply, "provider": f"deepseek ({preferred_model or 'deepseek-v4-flash'})"}
+                    return {"reply": reply, "provider": f"deepseek ({preferred_model or 'deepseek-flash'})"}
         except Exception as e:
             logger.error("DeepSeek chat error: %s", e)
             return {"reply": f"DeepSeek API Error: {e}", "provider": None}

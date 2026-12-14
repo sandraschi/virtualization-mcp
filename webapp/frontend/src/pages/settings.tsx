@@ -610,7 +610,7 @@ export default function Settings() {
                       type="text"
                       value={selectedModel === "custom" ? "" : selectedModel}
                       onChange={(e) => setSelectedModel(e.target.value)}
-                      placeholder="Enter model name (e.g. gpt-4o, deepseek-chat)..."
+                      placeholder="Enter model name (e.g. gpt-4o, deepseek-flash)..."
                       className="w-full bg-gray-800 border border-gray-600 rounded-xl px-4 py-2 text-sm text-white outline-none focus:border-primary transition-colors font-mono"
                     />
                   )}
