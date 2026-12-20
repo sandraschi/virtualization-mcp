@@ -158,3 +158,6 @@ _dashboard/
 cua-reports/*.png
 cua-reports/nav/
 cua-reports/nav-last.json
+
+# Local symlink to mcp-central-docs (absolute path; dangling in any clone, BUG-100)
+scripts/backup-repo.ps1
