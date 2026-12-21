@@ -59,10 +59,10 @@
     "type": "python",
     "entry_point": "src/virtualization_mcp/__main__.py",
     "mcp_config": {
-      "command": "python",
-      "args": ["-m", "virtualization_mcp"],
+      "command": "uv",
+      "args": ["run", "--directory", "${__dirname}", "python", "-m", "virtualization_mcp"],
       "env": {
-        "PYTHONPATH": "src",
+        "PYTHONPATH": "${__dirname}/src",
         "VBOX_INSTALL_PATH": "${user_config.vbox_install_path}",
         "VBOX_USER_HOME": "${user_config.vbox_user_home}",
         "DEBUG": "${user_config.debug_mode}",
